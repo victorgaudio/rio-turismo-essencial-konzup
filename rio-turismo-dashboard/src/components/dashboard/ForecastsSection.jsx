@@ -7,7 +7,7 @@ import ConfidenceAreaChart from '../charts/ConfidenceAreaChart.jsx'
 import CapacityGauges from '../charts/CapacityGauges.jsx'
 import AlertsTable from '../charts/AlertsTable.jsx'
 import ApiService from '../../services/api.js'
-// Debug removido - funcionando
+import { formatAirportWithCity } from '../../utils/airportCodes.js'
 
 const ForecastsSection = () => {
   const [forecastPeriod, setForecastPeriod] = useState('30days')
@@ -48,9 +48,9 @@ const ForecastsSection = () => {
     const data = [
       { airport: 'GRU', capacity: 85, predicted: 72, status: 'normal', trend: 5.2 },
       { airport: 'CNF', capacity: 78, predicted: 65, status: 'normal', trend: 2.1 },
-      { airport: 'SCL', capacity: 92, predicted: 88, status: 'warning', trend: 15.3 },
+      { airport: formatAirportWithCity('SCL'), capacity: 92, predicted: 88, status: 'warning', trend: 15.3 },
       { airport: 'EZE', capacity: 68, predicted: 58, status: 'normal', trend: -3.1 },
-      { airport: 'REC', capacity: 95, predicted: 91, status: 'critical', trend: 22.7 },
+      { airport: formatAirportWithCity('REC'), capacity: 95, predicted: 91, status: 'critical', trend: 22.7 },
       { airport: 'SSA', capacity: 73, predicted: 69, status: 'normal', trend: 8.4 }
     ]
 // Dados de capacidade criados
@@ -62,7 +62,7 @@ const ForecastsSection = () => {
       {
         type: 'opportunity',
         priority: 'high',
-        airport: 'SCL',
+        airport: formatAirportWithCity('SCL'),
         message: 'Capacidade disponível para expansão de voos',
         impact: 'Alto potencial de crescimento (+25%)',
         action: 'Negociar com companhias chilenas'
@@ -70,7 +70,7 @@ const ForecastsSection = () => {
       {
         type: 'warning',
         priority: 'critical',
-        airport: 'REC',
+        airport: formatAirportWithCity('REC'),
         message: 'Risco de saturação durante alta temporada',
         impact: 'Possível perda de 15% das chegadas',
         action: 'Expandir capacidade ou redistribuir voos'
@@ -78,7 +78,7 @@ const ForecastsSection = () => {
       {
         type: 'info',
         priority: 'medium',
-        airport: 'EZE',
+        airport: formatAirportWithCity('EZE'),
         message: 'Declínio sazonal dentro do esperado',
         impact: 'Redução temporária de 8%',
         action: 'Monitorar tendência nos próximos 30 dias'
@@ -113,9 +113,9 @@ const ForecastsSection = () => {
     return [
       { airport: 'GRU', capacity: 85, predicted: 72, status: 'normal', trend: 5.2 },
       { airport: 'CNF', capacity: 78, predicted: 65, status: 'normal', trend: 2.1 },
-      { airport: 'SCL', capacity: 92, predicted: 88, status: 'warning', trend: 15.3 },
+      { airport: formatAirportWithCity('SCL'), capacity: 92, predicted: 88, status: 'warning', trend: 15.3 },
       { airport: 'EZE', capacity: 68, predicted: 58, status: 'normal', trend: -3.1 },
-      { airport: 'REC', capacity: 95, predicted: 91, status: 'critical', trend: 22.7 },
+      { airport: formatAirportWithCity('REC'), capacity: 95, predicted: 91, status: 'critical', trend: 22.7 },
       { airport: 'SSA', capacity: 73, predicted: 69, status: 'normal', trend: 8.4 }
     ]
   }
@@ -125,7 +125,7 @@ const ForecastsSection = () => {
       {
         type: 'opportunity',
         priority: 'high',
-        airport: 'SCL',
+        airport: formatAirportWithCity('SCL'),
         message: 'Capacidade disponível para expansão de voos',
         impact: 'Alto potencial de crescimento (+25%)',
         action: 'Negociar com companhias chilenas'
@@ -133,7 +133,7 @@ const ForecastsSection = () => {
       {
         type: 'warning',
         priority: 'critical',
-        airport: 'REC',
+        airport: formatAirportWithCity('REC'),
         message: 'Risco de saturação durante alta temporada',
         impact: 'Possível perda de 15% das chegadas',
         action: 'Expandir capacidade ou redistribuir voos'

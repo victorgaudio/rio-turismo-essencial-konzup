@@ -7,6 +7,7 @@ import LeadTimeDistribution from '../charts/LeadTimeDistribution.jsx'
 import VolatilityHeatmap from '../charts/VolatilityHeatmap.jsx'
 import CampaignTimeline from '../charts/CampaignTimeline.jsx'
 import ApiService from '../../services/api.js'
+import { formatAirportWithCity } from '../../utils/airportCodes.js'
 
 const LeadTimeSection = () => {
   const [timePeriod, setTimePeriod] = useState('current')

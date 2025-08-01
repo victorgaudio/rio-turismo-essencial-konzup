@@ -7,6 +7,7 @@ import StayHistogram from '../charts/StayHistogram.jsx'
 import SunburstChart from '../charts/SunburstChart.jsx'
 import WeeklyPatternChart from '../charts/WeeklyPatternChart.jsx'
 import ApiService from '../../services/api.js'
+import { formatAirportWithCity } from '../../utils/airportCodes.js'
 
 const StayDurationSection = () => {
   const [timePeriod, setTimePeriod] = useState('current')
@@ -61,10 +62,10 @@ const StayDurationSection = () => {
           name: 'Brasil',
           value: 4610000,
           children: [
-            { name: 'GRU - 2-3 dias', value: 2100000, stay: 'short' },
-            { name: 'CNF - 4-5 dias', value: 800000, stay: 'medium' },
-            { name: 'REC - 5-7 dias', value: 650000, stay: 'medium' },
-            { name: 'SSA - 3-4 dias', value: 560000, stay: 'short' },
+                    { name: `${formatAirportWithCity('GRU')} - 2-3 dias`, value: 2100000, stay: 'short' },
+        { name: `${formatAirportWithCity('CNF')} - 4-5 dias`, value: 800000, stay: 'medium' },
+        { name: `${formatAirportWithCity('REC')} - 5-7 dias`, value: 650000, stay: 'medium' },
+        { name: `${formatAirportWithCity('SSA')} - 3-4 dias`, value: 560000, stay: 'short' },
             { name: 'Outros - 3-5 dias', value: 500000, stay: 'medium' }
           ]
         },
@@ -72,7 +73,7 @@ const StayDurationSection = () => {
           name: 'Argentina',
           value: 421000,
           children: [
-            { name: 'EZE - 5-8 dias', value: 280000, stay: 'long' },
+            { name: `${formatAirportWithCity('EZE')} - 5-8 dias`, value: 280000, stay: 'long' },
             { name: 'Outros - 4-6 dias', value: 141000, stay: 'medium' }
           ]
         },
@@ -80,7 +81,7 @@ const StayDurationSection = () => {
           name: 'Chile',
           value: 290000,
           children: [
-            { name: 'SCL - 6-9 dias', value: 220000, stay: 'long' },
+            { name: `${formatAirportWithCity('SCL')} - 6-9 dias`, value: 220000, stay: 'long' },
             { name: 'Outros - 5-7 dias', value: 70000, stay: 'medium' }
           ]
         },
@@ -154,16 +155,16 @@ const StayDurationSection = () => {
           name: 'Brasil',
           value: 4610000,
           children: [
-            { name: 'GRU - 2-3 dias', value: 2100000, stay: 'short' },
-            { name: 'CNF - 4-5 dias', value: 800000, stay: 'medium' },
-            { name: 'REC - 5-7 dias', value: 650000, stay: 'medium' }
+                    { name: `${formatAirportWithCity('GRU')} - 2-3 dias`, value: 2100000, stay: 'short' },
+        { name: `${formatAirportWithCity('CNF')} - 4-5 dias`, value: 800000, stay: 'medium' },
+        { name: `${formatAirportWithCity('REC')} - 5-7 dias`, value: 650000, stay: 'medium' }
           ]
         },
         {
           name: 'Argentina',
           value: 421000,
           children: [
-            { name: 'EZE - 5-8 dias', value: 280000, stay: 'long' }
+            { name: `${formatAirportWithCity('EZE')} - 5-8 dias`, value: 280000, stay: 'long' }
           ]
         }
       ]

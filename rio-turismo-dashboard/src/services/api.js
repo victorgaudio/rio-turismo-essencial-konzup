@@ -1,4 +1,6 @@
 // Serviço para comunicação com a API do backend
+import { formatAirportWithCity } from '../utils/airportCodes.js'
+
 const API_BASE_URL = '/api';
 
 class ApiService {
@@ -143,9 +145,9 @@ class ApiService {
         { month: 'Mar', capacity: 88000, demand: 82000, utilization: 93.2 }
       ],
       routes: [
-        { origin: 'São Paulo', capacity: 25000, frequency: 156 },
-        { origin: 'Buenos Aires', capacity: 18000, frequency: 89 },
-        { origin: 'Madrid', capacity: 12000, frequency: 45 }
+        { origin: formatAirportWithCity('GRU'), capacity: 25000, frequency: 156 },
+        { origin: formatAirportWithCity('EZE'), capacity: 18000, frequency: 89 },
+        { origin: formatAirportWithCity('MAD'), capacity: 12000, frequency: 45 }
       ],
       calendar: Array.from({length: 365}, (_, i) => ({
         date: new Date(2024, 0, i + 1).toISOString().split('T')[0],
@@ -165,10 +167,10 @@ class ApiService {
         { duration: '11+ dias', count: 3000, percentage: 5 }
       ],
       by_origin: [
-        { origin: 'Brasil', avg_stay: 4.2 },
-        { origin: 'Argentina', avg_stay: 6.8 },
-        { origin: 'EUA', avg_stay: 8.5 },
-        { origin: 'Europa', avg_stay: 12.3 }
+        { origin: formatAirportWithCity('GRU'), avg_stay: 4.2 },
+        { origin: formatAirportWithCity('EZE'), avg_stay: 6.8 },
+        { origin: formatAirportWithCity('MIA'), avg_stay: 8.5 },
+        { origin: formatAirportWithCity('MAD'), avg_stay: 12.3 }
       ],
       weekly_patterns: Array.from({length: 7}, (_, i) => ({
         day: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][i],
@@ -185,27 +187,27 @@ class ApiService {
             name: 'Brasil',
             value: 35000,
             children: [
-              { name: 'Curta (1-3 dias)', value: 20000, stay: '1-3 dias' },
-              { name: 'Média (4-7 dias)', value: 10000, stay: '4-7 dias' },
-              { name: 'Longa (8+ dias)', value: 5000, stay: '8+ dias' }
+              { name: `${formatAirportWithCity('GRU')} - Curta (1-3 dias)`, value: 20000, stay: '1-3 dias' },
+              { name: `${formatAirportWithCity('CNF')} - Média (4-7 dias)`, value: 10000, stay: '4-7 dias' },
+              { name: `${formatAirportWithCity('REC')} - Longa (8+ dias)`, value: 5000, stay: '8+ dias' }
             ]
           },
           {
             name: 'Argentina',
             value: 18000,
             children: [
-              { name: 'Curta (1-3 dias)', value: 5000, stay: '1-3 dias' },
-              { name: 'Média (4-7 dias)', value: 8000, stay: '4-7 dias' },
-              { name: 'Longa (8+ dias)', value: 5000, stay: '8+ dias' }
+              { name: `${formatAirportWithCity('EZE')} - Curta (1-3 dias)`, value: 5000, stay: '1-3 dias' },
+              { name: `${formatAirportWithCity('EZE')} - Média (4-7 dias)`, value: 8000, stay: '4-7 dias' },
+              { name: `${formatAirportWithCity('EZE')} - Longa (8+ dias)`, value: 5000, stay: '8+ dias' }
             ]
           },
           {
-            name: 'EUA',
+            name: 'Estados Unidos',
             value: 12000,
             children: [
-              { name: 'Curta (1-3 dias)', value: 2000, stay: '1-3 dias' },
-              { name: 'Média (4-7 dias)', value: 5000, stay: '4-7 dias' },
-              { name: 'Longa (8+ dias)', value: 5000, stay: '8+ dias' }
+              { name: `${formatAirportWithCity('MIA')} - Curta (1-3 dias)`, value: 2000, stay: '1-3 dias' },
+              { name: `${formatAirportWithCity('MIA')} - Média (4-7 dias)`, value: 5000, stay: '4-7 dias' },
+              { name: `${formatAirportWithCity('MIA')} - Longa (8+ dias)`, value: 5000, stay: '8+ dias' }
             ]
           }
         ]

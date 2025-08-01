@@ -7,6 +7,7 @@ import CapacityBarChart from '../charts/CapacityBarChart.jsx'
 import NetworkGraph from '../charts/NetworkGraph.jsx'
 import CapacityCalendar from '../charts/CapacityCalendar.jsx'
 import ApiService from '../../services/api.js'
+import { formatAirportWithCity } from '../../utils/airportCodes.js'
 
 const CapacitySection = () => {
   const [timePeriod, setTimePeriod] = useState('current')
@@ -63,12 +64,12 @@ const CapacitySection = () => {
     return {
       center: { id: 'RIO', name: 'Rio de Janeiro', x: 250, y: 250, size: 80 },
       nodes: [
-        { id: 'GRU', name: 'São Paulo', x: 150, y: 200, size: 60, volume: 45000, growth: 8.2 },
-        { id: 'CNF', name: 'Belo Horizonte', x: 180, y: 280, size: 35, volume: 18000, growth: 12.5 },
-        { id: 'SCL', name: 'Santiago', x: 120, y: 350, size: 45, volume: 28000, growth: 25.1 },
-        { id: 'EZE', name: 'Buenos Aires', x: 200, y: 380, size: 50, volume: 32000, growth: 15.7 },
-        { id: 'REC', name: 'Recife', x: 280, y: 150, size: 30, volume: 15000, growth: 5.3 },
-        { id: 'SSA', name: 'Salvador', x: 220, y: 180, size: 25, volume: 12000, growth: 3.8 }
+        { id: 'GRU', name: formatAirportWithCity('GRU'), x: 150, y: 200, size: 60, volume: 45000, growth: 8.2 },
+        { id: 'CNF', name: formatAirportWithCity('CNF'), x: 180, y: 280, size: 35, volume: 18000, growth: 12.5 },
+        { id: 'SCL', name: formatAirportWithCity('SCL'), x: 120, y: 350, size: 45, volume: 28000, growth: 25.1 },
+        { id: 'EZE', name: formatAirportWithCity('EZE'), x: 200, y: 380, size: 50, volume: 32000, growth: 15.7 },
+        { id: 'REC', name: formatAirportWithCity('REC'), x: 280, y: 150, size: 30, volume: 15000, growth: 5.3 },
+        { id: 'SSA', name: formatAirportWithCity('SSA'), x: 220, y: 180, size: 25, volume: 12000, growth: 3.8 }
       ]
     }
   }
@@ -116,12 +117,12 @@ const CapacitySection = () => {
     return {
       center: { id: 'RIO', name: 'Rio de Janeiro', x: 250, y: 250, size: 80 },
       nodes: [
-        { id: 'GRU', name: 'São Paulo', x: 150, y: 200, size: 60, volume: 45000, growth: 8.2 },
-        { id: 'CNF', name: 'Belo Horizonte', x: 180, y: 280, size: 35, volume: 18000, growth: 12.5 },
-        { id: 'SCL', name: 'Santiago', x: 120, y: 350, size: 45, volume: 28000, growth: 25.1 },
-        { id: 'EZE', name: 'Buenos Aires', x: 200, y: 380, size: 50, volume: 32000, growth: 15.7 },
-        { id: 'REC', name: 'Recife', x: 280, y: 150, size: 30, volume: 15000, growth: 5.3 },
-        { id: 'SSA', name: 'Salvador', x: 220, y: 180, size: 25, volume: 12000, growth: 3.8 }
+        { id: 'GRU', name: formatAirportWithCity('GRU'), x: 150, y: 200, size: 60, volume: 45000, growth: 8.2 },
+        { id: 'CNF', name: formatAirportWithCity('CNF'), x: 180, y: 280, size: 35, volume: 18000, growth: 12.5 },
+        { id: 'SCL', name: formatAirportWithCity('SCL'), x: 120, y: 350, size: 45, volume: 28000, growth: 25.1 },
+        { id: 'EZE', name: formatAirportWithCity('EZE'), x: 200, y: 380, size: 50, volume: 32000, growth: 15.7 },
+        { id: 'REC', name: formatAirportWithCity('REC'), x: 280, y: 150, size: 30, volume: 15000, growth: 5.3 },
+        { id: 'SSA', name: formatAirportWithCity('SSA'), x: 220, y: 180, size: 25, volume: 12000, growth: 3.8 }
       ]
     }
   }
