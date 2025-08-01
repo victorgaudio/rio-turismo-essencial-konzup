@@ -14,23 +14,36 @@ import {
   MapPin,
   Clock,
   BarChart3,
-  Loader2
+  Loader2,
+  Eye,
+  Zap,
+  Network,
+  Timer,
+  ShoppingCart
 } from 'lucide-react'
 import logoPrefeitura from './assets/logo-prefeitura.png'
 import cristoRedentor from './assets/cristo-redentor.jpg'
 import ApiService from './services/api.js'
-import ArrivalsChart from './components/charts/ArrivalsChart.jsx'
-import SeasonalChart from './components/charts/SeasonalChart.jsx'
+
+// Componentes das seções
+import ArrivalsSection from './components/dashboard/ArrivalsSection.jsx'
+import ForecastsSection from './components/dashboard/ForecastsSection.jsx'
+import CapacitySection from './components/dashboard/CapacitySection.jsx'
+import StayDurationSection from './components/dashboard/StayDurationSection.jsx'
+import LeadTimeSection from './components/dashboard/LeadTimeSection.jsx'
+
+// Componentes de controle
+import TimeSelector from './components/controls/TimeSelector.jsx'
+import PerformanceBadge from './components/common/PerformanceBadge.jsx'
+
 import './App.css'
 
 function App() {
   const [currentTime, setCurrentTime] = useState(new Date())
   const [metrics, setMetrics] = useState(null)
-  const [dailyArrivals, setDailyArrivals] = useState([])
-  const [origins, setOrigins] = useState([])
-  const [seasonalData, setSeasonalData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [activeSection, setActiveSection] = useState('arrivals')
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -48,23 +61,9 @@ function App() {
       setLoading(true)
       setError(null)
 
-      // Carregar dados em paralelo
-      const [
-        metricsData,
-        dailyData,
-        originsData,
-        seasonalAnalysis
-      ] = await Promise.all([
-        ApiService.getSummaryMetrics(),
-        ApiService.getDailyArrivals(30),
-        ApiService.getOriginsRanking(5),
-        ApiService.getSeasonalAnalysis()
-      ])
-
+      // Carregar apenas métricas principais para o header
+      const metricsData = await ApiService.getSummaryMetrics()
       setMetrics(metricsData)
-      setDailyArrivals(dailyData.data || [])
-      setOrigins(originsData.data || [])
-      setSeasonalData(seasonalAnalysis.data || [])
     } catch (err) {
       console.error('Erro ao carregar dados:', err)
       setError('Erro ao carregar dados. Usando dados simulados.')
@@ -80,18 +79,19 @@ function App() {
         daily_arrivals: 2847,
         growth_rate: 15.2
       })
-      
-      setOrigins([
-        { country: 'Brasil', country_code: 'BR', arrivals_2024: 4610000, growth_rate: -8.1, flag: '🇧🇷' },
-        { country: 'Argentina', country_code: 'AR', arrivals_2024: 421000, growth_rate: 22.5, flag: '🇦🇷' },
-        { country: 'Chile', country_code: 'CL', arrivals_2024: 290000, growth_rate: 35.1, flag: '🇨🇱' },
-        { country: 'United States', country_code: 'US', arrivals_2024: 185000, growth_rate: 3.6, flag: '🇺🇸' },
-        { country: 'France', country_code: 'FR', arrivals_2024: 75000, growth_rate: -19.4, flag: '🇫🇷' }
-      ])
     } finally {
       setLoading(false)
     }
   }
+
+  // Navegação entre seções
+  const sections = [
+    { id: 'arrivals', label: 'Chegadas & Partidas', icon: Plane, color: 'blue' },
+    { id: 'forecasts', label: 'Previsões', icon: Zap, color: 'purple' },
+    { id: 'capacity', label: 'Malha Aérea', icon: Network, color: 'green' },
+    { id: 'stay', label: 'Permanência', icon: Timer, color: 'yellow' },
+    { id: 'leadtime', label: 'Lead Time', icon: ShoppingCart, color: 'orange' }
+  ]
 
   const formatNumber = (num) => {
     if (num >= 1000000) {
@@ -106,17 +106,12 @@ function App() {
     return 'R$ ' + formatNumber(num)
   }
 
-  const GrowthBadge = ({ growth }) => {
-    const isPositive = growth > 0
-    return (
-      <Badge 
-        variant={isPositive ? "default" : "destructive"}
-        className={`ml-2 ${isPositive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}
-      >
-        {isPositive ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
-        {isPositive ? '+' : ''}{growth}%
-      </Badge>
-    )
+  const scrollToSection = (sectionId) => {
+    setActiveSection(sectionId)
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   if (loading) {
@@ -143,11 +138,24 @@ function App() {
                 <p className="text-sm text-gray-600">Rio de Janeiro</p>
               </div>
             </div>
-            <nav className="hidden md:flex space-x-8">
-              <Button variant="ghost">Dashboard</Button>
-              <Button variant="ghost">Dados</Button>
-              <Button variant="ghost">Relatórios</Button>
-              <Button variant="ghost">Parceiros</Button>
+            <nav className="hidden lg:flex space-x-2">
+              {sections.map((section) => {
+                const Icon = section.icon
+                return (
+                  <Button
+                    key={section.id}
+                    variant={activeSection === section.id ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => scrollToSection(section.id)}
+                    className={`flex items-center gap-2 ${
+                      activeSection === section.id ? 'bg-blue-600 text-white' : ''
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span className="text-xs">{section.label}</span>
+                  </Button>
+                )
+              })}
             </nav>
             <div className="text-sm text-gray-600">
               {currentTime.toLocaleTimeString('pt-BR')}
@@ -245,154 +253,23 @@ function App() {
           </CardContent>
         </Card>
 
-        {/* Dashboard Principal */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Dashboard de Turismo</h2>
-          <p className="text-gray-600 mb-8">
-            Acompanhe os principais indicadores do turismo no Rio de Janeiro em tempo real
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {/* Chegadas Totais */}
-            <Card className="card-hover fade-in">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Chegadas Totais</CardTitle>
-                <Plane className="h-4 w-4 text-blue-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{formatNumber(metrics?.total_arrivals)}</div>
-                <p className="text-xs text-muted-foreground">Total de chegadas em 2024</p>
-                <GrowthBadge growth={metrics?.growth_rate || 0} />
-              </CardContent>
-            </Card>
+        {/* Seções do Dashboard */}
+      <div className="space-y-16">
+        {/* Seção 1: Chegadas e Partidas */}
+        <ArrivalsSection />
 
-            {/* Permanência Média */}
-            <Card className="card-hover fade-in">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Permanência Média</CardTitle>
-                <Calendar className="h-4 w-4 text-green-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{metrics?.average_stay} dias</div>
-                <p className="text-xs text-muted-foreground">Tempo médio de estadia</p>
-                <GrowthBadge growth={1.4} />
-              </CardContent>
-            </Card>
+        {/* Seção 2: Previsões */}
+        <ForecastsSection />
 
-            {/* Lead Time */}
-            <Card className="card-hover fade-in">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Lead Time</CardTitle>
-                <Clock className="h-4 w-4 text-orange-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{metrics?.lead_time} dias</div>
-                <p className="text-xs text-muted-foreground">Antecedência média de compra</p>
-                <GrowthBadge growth={-3.1} />
-              </CardContent>
-            </Card>
+        {/* Seção 3: Malha Aérea */}
+        <CapacitySection />
 
-            {/* Ocupação Hoteleira */}
-            <Card className="card-hover fade-in">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Ocupação Hoteleira</CardTitle>
-                <Hotel className="h-4 w-4 text-purple-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{metrics?.occupancy_rate}%</div>
-                <p className="text-xs text-muted-foreground">Taxa de ocupação atual</p>
-                <GrowthBadge growth={5.2} />
-              </CardContent>
-            </Card>
-          </div>
+        {/* Seção 4: Tempo de Permanência */}
+        <StayDurationSection />
 
-          {/* Gráficos */}
-          <Tabs defaultValue="arrivals" className="mb-8">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="arrivals">Chegadas Diárias</TabsTrigger>
-              <TabsTrigger value="seasonal">Análise Sazonal</TabsTrigger>
-            </TabsList>
-            <TabsContent value="arrivals" className="mt-6">
-              <ArrivalsChart data={dailyArrivals} />
-            </TabsContent>
-            <TabsContent value="seasonal" className="mt-6">
-              <SeasonalChart data={seasonalData} />
-            </TabsContent>
-          </Tabs>
-
-          {/* Principais Origens */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <MapPin className="w-5 h-5 mr-2" />
-                Principais Origens de Turistas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {origins.map((origin, index) => (
-                  <div key={origin.country_code || index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                    <div className="flex items-center space-x-3">
-                      <span className="text-2xl">{origin.flag}</span>
-                      <div>
-                        <div className="font-medium">{origin.country}</div>
-                        <div className="text-sm text-gray-600">{formatNumber(origin.arrivals_2024)} visitantes</div>
-                      </div>
-                    </div>
-                    <GrowthBadge growth={origin.growth_rate} />
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Tempo de Permanência */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Tempo de Permanência</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span>1 noite</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-24 bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '2.4%'}}></div>
-                    </div>
-                    <span className="text-sm font-medium">2.4%</span>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>2-3 noites</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-24 bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '13.4%'}}></div>
-                    </div>
-                    <span className="text-sm font-medium">13.4%</span>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>4-5 noites</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-24 bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '22.6%'}}></div>
-                    </div>
-                    <span className="text-sm font-medium">22.6%</span>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Mais de 22 noites</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-24 bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '10%'}}></div>
-                    </div>
-                    <span className="text-sm font-medium">10.0%</span>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        {/* Seção 5: Lead Time */}
+        <LeadTimeSection />
+      </div>
       </section>
 
       {/* Footer */}
