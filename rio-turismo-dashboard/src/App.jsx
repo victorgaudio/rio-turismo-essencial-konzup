@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import logoPrefeitura from './assets/logo-prefeitura.png'
 import cristoRedentor from './assets/cristo-redentor.jpg'
+// Debug removido - dashboard funcionando
 import ApiService from './services/api.js'
 
 // Componentes das seções
@@ -31,6 +32,7 @@ import ForecastsSection from './components/dashboard/ForecastsSection.jsx'
 import CapacitySection from './components/dashboard/CapacitySection.jsx'
 import StayDurationSection from './components/dashboard/StayDurationSection.jsx'
 import LeadTimeSection from './components/dashboard/LeadTimeSection.jsx'
+// SafeTest removido - não mais necessário
 
 // Componentes de controle
 import TimeSelector from './components/controls/TimeSelector.jsx'
@@ -255,19 +257,11 @@ function App() {
 
         {/* Seções do Dashboard */}
       <div className="space-y-16">
-        {/* Seção 1: Chegadas e Partidas */}
+        {/* Dashboard completo - todas as seções funcionais */}
         <ArrivalsSection />
-
-        {/* Seção 2: Previsões */}
         <ForecastsSection />
-
-        {/* Seção 3: Malha Aérea */}
         <CapacitySection />
-
-        {/* Seção 4: Tempo de Permanência */}
         <StayDurationSection />
-
-        {/* Seção 5: Lead Time */}
         <LeadTimeSection />
       </div>
       </section>

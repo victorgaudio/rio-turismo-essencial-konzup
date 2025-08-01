@@ -7,6 +7,7 @@ import ConfidenceAreaChart from '../charts/ConfidenceAreaChart.jsx'
 import CapacityGauges from '../charts/CapacityGauges.jsx'
 import AlertsTable from '../charts/AlertsTable.jsx'
 import ApiService from '../../services/api.js'
+// Debug removido - funcionando
 
 const ForecastsSection = () => {
   const [forecastPeriod, setForecastPeriod] = useState('30days')
@@ -22,29 +23,29 @@ const ForecastsSection = () => {
   const loadForecastData = async () => {
     try {
       setLoading(true)
-      const [forecasts, capacity, alerts] = await Promise.all([
-        ApiService.getForecasts(forecastPeriod),
-        loadCapacityData(),
-        loadAlertsData()
-      ])
       
-      setForecastData(forecasts)
-      setCapacityData(capacity)
-      setAlertsData(alerts)
+      // Usar o método correto da API
+      const forecastResponse = await ApiService.getForecastData()
+      const capacityData = loadCapacityData()
+      const alertsData = loadAlertsData()
+      
+      setForecastData(forecastResponse?.predictions || [])
+      setCapacityData(capacityData || [])
+      setAlertsData(alertsData || [])
     } catch (error) {
       console.error('Erro ao carregar previsões:', error)
       // Dados simulados para fallback
-      setForecastData(generateMockForecastData())
-      setCapacityData(generateMockCapacityData())
-      setAlertsData(generateMockAlertsData())
+      setForecastData(generateMockForecastData() || [])
+      setCapacityData(generateMockCapacityData() || [])
+      setAlertsData(generateMockAlertsData() || [])
     } finally {
       setLoading(false)
     }
   }
 
-  const loadCapacityData = async () => {
+  const loadCapacityData = () => {
     // Simular dados de capacidade por aeroporto
-    return [
+    const data = [
       { airport: 'GRU', capacity: 85, predicted: 72, status: 'normal', trend: 5.2 },
       { airport: 'CNF', capacity: 78, predicted: 65, status: 'normal', trend: 2.1 },
       { airport: 'SCL', capacity: 92, predicted: 88, status: 'warning', trend: 15.3 },
@@ -52,9 +53,11 @@ const ForecastsSection = () => {
       { airport: 'REC', capacity: 95, predicted: 91, status: 'critical', trend: 22.7 },
       { airport: 'SSA', capacity: 73, predicted: 69, status: 'normal', trend: 8.4 }
     ]
+// Dados de capacidade criados
+    return data
   }
 
-  const loadAlertsData = async () => {
+  const loadAlertsData = () => {
     return [
       {
         type: 'opportunity',

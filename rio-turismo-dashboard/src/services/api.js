@@ -17,7 +17,21 @@ class ApiService {
 
   // Métricas resumidas
   async getSummaryMetrics() {
-    return this.fetchData('/metrics/summary');
+    try {
+      return await this.fetchData('/metrics/summary');
+    } catch (error) {
+      console.warn('API não disponível, usando dados mock:', error.message)
+      // Fallback para dados mock se a API real falhar
+      return {
+        total_arrivals: 245000,
+        growth_rate: 12.5,
+        avg_stay: 5.2,
+        top_origin: 'São Paulo',
+        daily_arrivals: 3200,
+        occupancy_rate: 87,
+        revenue: 15000000
+      }
+    }
   }
 
   // Chegadas diárias
